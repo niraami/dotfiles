@@ -1,0 +1,12 @@
+[Unit]
+Description=Push ZFS snapshots to TrueNAS every hour at :10
+
+[Timer]
+# sanoid.timer (every 15 min) has taken the hourly snapshot by :10
+OnCalendar=*:10
+AccuracySec=1min
+# PC was off at one or more :10 marks: run once at the next boot, then resume the hourly rhythm
+Persistent=true
+
+[Install]
+WantedBy=timers.target

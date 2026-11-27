@@ -1,0 +1,15 @@
+[Unit]
+Description=Push ZFS snapshots to TrueNAS (syncoid)
+After=network-online.target zfs.target sanoid.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# the first seed copies everything; a hung connection is cut by the ssh keepalive, this only bounds a stuck run
+TimeoutStartSec=6h
+Nice=10
+IOSchedulingClass=idle
+# /var/lib/syncoid; last-success is stamped only if sanoid_sync.sh succeeded for BOTH datasets (spec S10)
+StateDirectory=syncoid
+ExecStart=/usr/local/sbin/sanoid_sync.sh
+ExecStartPost=/usr/bin/touch /var/lib/syncoid/last-success

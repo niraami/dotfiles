@@ -63,6 +63,23 @@ dotfiles:
   f_ssh-agent.sh:
     src: etc/profile.d/ssh-agent.sh
     dst: /etc/profile.d/ssh-agent.sh
+  f_sanoid.conf:
+    src: etc/sanoid/sanoid.conf
+    dst: /etc/sanoid/sanoid.conf
+  f_sanoid_sync.sh:
+    src: usr/local/sbin/sanoid_sync.sh
+    dst: /usr/local/sbin/sanoid_sync.sh
+    chmod: '755'
+  f_syncoid.service:
+    src: etc/systemd/system/syncoid.service
+    dst: /etc/systemd/system/syncoid.service
+    actions:
+      - a_daemon-reload
+  f_syncoid.timer:
+    src: etc/systemd/system/syncoid.timer
+    dst: /etc/systemd/system/syncoid.timer
+    actions:
+      - a_daemon-reload
   f_sshd_config:
     src: etc/ssh/sshd_config
     dst: /etc/ssh/sshd_config
@@ -116,6 +133,10 @@ profiles:
       - f_modprobe-zfs.conf
       - f_pacman-95-mkinitcpio-mirror.hook
       - f_pacman-mkinitcpio-mirror
+      - f_sanoid.conf
+      - f_sanoid_sync.sh
+      - f_syncoid.service
+      - f_syncoid.timer
       - f_sysctl-90-override.conf
       - f_system-sleep-atlantic-reload
       - f_zramd-config
