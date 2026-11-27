@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the age of the last TrueNAS backup daily and after login
+
+[Timer]
+OnCalendar=daily
+OnStartupSec=3min
+# the PC is often off at the daily mark: run once when it is next on
+Persistent=true
+
+[Install]
+WantedBy=timers.target

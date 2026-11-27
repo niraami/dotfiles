@@ -1,0 +1,6 @@
+[Unit]
+Description=Warn when the TrueNAS backup is older than 48 hours
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/backup-stale-check

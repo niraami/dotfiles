@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Desktop notification when the last TrueNAS push is older than 48 h (sanoid-truenas-backup#S11).
+# Run daily and 3 min after login/boot by backup-stale-check.timer (user timer, host mia).
+# Reads the stamp that syncoid.service writes after BOTH datasets were pushed (S10).
+#
+#   backup-stale-check             notify if stale, exit 1 when stale, 0 otherwise
+# Test hooks: STAMP=<file> NOW=<epoch> NOTIFY=<command> MAX_HOURS=<n>
+set -u
+
+STAMP=${STAMP:-/var/lib/syncoid/last-success}
+MAX_HOURS=${MAX_HOURS:-48}
+NOW=${NOW:-$(date +%s)}
+NOTIFY=${NOTIFY:-notify-send}
+
+notify() { # $1 title, $2 body, $3 icon
+  "$NOTIFY" --urgency=critical --app-name=backup --icon="$3" "$1" "$2"
+  echo "backup-stale-check: $1: $2"
+}
+
+# a catch-up push after a long power-off is still running at boot: it will refresh the stamp, so do not nag yet
+case $(systemctl is-active syncoid.service 2>/dev/null) in
+  active|activating) echo "backup-stale-check: syncoid.service is running, checking again at the next run"; exit 0 ;;
+esac
+
+if [[ ! -e $STAMP ]]; then
+  notify "No TrueNAS backup!" "The backup stamp does not exist, so nothing from this PC is backed up!" security-low
+  exit 1
+fi
+
+age_h=$(( (NOW - $(stat -c %Y "$STAMP")) / 3600 ))
+if (( age_h >= MAX_HOURS )); then
+  notify "Stale TrueNAS backup! (> ${age_h}h)" "The backup has not run in a while, or is failing." security-medium
+  exit 1
+fi
+echo "backup-stale-check: last backup ${age_h}h ago, ok"

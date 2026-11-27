@@ -20,6 +20,7 @@ trans_update:
   qbittorrent_out: '"{{@@ dirname(_dotdrop_cfgpath) @@}}/scripts/dotdrop-trans" update "{0}" "{1}" --drop LastAddPath --drop "Downloads\ScanDirsLastPath" --drop "Session\Port"'
 actions:
   a_enable-tmpfiles-clean-timer: systemctl --user enable --now systemd-tmpfiles-clean.timer
+  a_enable-backup-stale-check-timer: systemctl --user daemon-reload && systemctl --user enable --now backup-stale-check.timer
 dotfiles:
   d_blender:
     src: config/blender
@@ -103,15 +104,17 @@ dotfiles:
   d_systemd:
     src: config/systemd
     dst: ~/.config/systemd
-    # media-sync-mk3s.service is deployed per host, see f_media-sync-mk3s_*
+    # media-sync-mk3s.service and backup-stale-check.* are deployed per host, see f_media-sync-mk3s_*, f_backup-stale-check*
     instignore:
       - '*.wants'
     upignore:
       - '*.wants'
       - user/media-sync-mk3s.service
+      - user/backup-stale-check.*
     cmpignore:
       - '*.wants'
       - user/media-sync-mk3s.service
+      - user/backup-stale-check.*
   d_ulauncher:
     src: config/ulauncher
     dst: ~/.config/ulauncher
@@ -152,6 +155,18 @@ dotfiles:
     src: local/bin/aur-audit
     dst: ~/.local/bin/aur-audit
     chmod: '755'
+  f_backup-stale-check_mia:
+    src: local/bin/backup-stale-check
+    dst: ~/.local/bin/backup-stale-check
+    chmod: '755'
+  f_backup-stale-check.service_mia:
+    src: hosts/mia/systemd/backup-stale-check.service
+    dst: ~/.config/systemd/user/backup-stale-check.service
+  f_backup-stale-check.timer_mia:
+    src: hosts/mia/systemd/backup-stale-check.timer
+    dst: ~/.config/systemd/user/backup-stale-check.timer
+    actions:
+      - a_enable-backup-stale-check-timer
   f_bashrc:
     src: bashrc
     dst: ~/.bashrc
@@ -384,3 +399,6 @@ profiles:
       - f_hypr_host_mia_hyprlock
       - f_zsh_host_mia
       - f_media-sync-mk3s_mia
+      - f_backup-stale-check_mia
+      - f_backup-stale-check.service_mia
+      - f_backup-stale-check.timer_mia
