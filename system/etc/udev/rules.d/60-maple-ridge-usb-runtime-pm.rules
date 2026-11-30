@@ -1,0 +1,5 @@
+# Keep the onboard Thunderbolt 4 USB controller (Intel Maple Ridge, 8086:1138) out of runtime suspend.
+# While suspended it sends PME wake requests every ~550 ms that the kernel cannot match, flooding the journal with
+# "pcieport 0000:00:01.2: PME: Spurious native interrupt!" (about 2 a second, every boot since 2026-11-24).
+# "bind" too: xhci_hcd re-allows runtime PM for this controller when it probes, which would undo a value set on "add".
+ACTION=="add|bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x1138", ATTR{power/control}="on"

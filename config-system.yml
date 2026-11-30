@@ -93,6 +93,9 @@ dotfiles:
   f_udev-60-cifs-writeback.rules:
     src: etc/udev/rules.d/60-cifs-writeback.rules
     dst: /etc/udev/rules.d/60-cifs-writeback.rules
+  f_udev-60-maple-ridge-usb-runtime-pm.rules:
+    src: etc/udev/rules.d/60-maple-ridge-usb-runtime-pm.rules
+    dst: /etc/udev/rules.d/60-maple-ridge-usb-runtime-pm.rules
   f_vconsole.conf:
     src: etc/vconsole.conf
     dst: /etc/vconsole.conf
@@ -120,7 +123,7 @@ profiles:
     dotfiles:
       - f_bin-hypr
       - f_ssh-agent.sh
-  # Personal PC: AQC113 NIC, ZFS, mirrored ESPs, zram, Apple keyboard
+  # Personal PC: AQC113 NIC, Maple Ridge TB4, ZFS, mirrored ESPs, zram, Apple keyboard
   mia:
     include:
       - arch
@@ -139,4 +142,5 @@ profiles:
       - f_syncoid.timer
       - f_sysctl-90-override.conf
       - f_system-sleep-atlantic-reload
+      - f_udev-60-maple-ridge-usb-runtime-pm.rules
       - f_zramd-config
