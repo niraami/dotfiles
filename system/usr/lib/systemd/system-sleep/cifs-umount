@@ -1,0 +1,17 @@
+#!/bin/sh
+# Unmount CIFS shares before sleep. Their SMB sessions die silently across
+# suspend (the routed path to the NAS drops them without a reset), and after
+# wake the kernel only notices after 3 missed echoes (180 s by default), so
+# anything touching the shares, e.g. Thunar's side pane at startup, hangs until
+# then. The x-systemd.automount trigger stays, so the next access after wake
+# mounts with a fresh session.
+
+case "$1" in
+  pre)
+    # -l: files held open on a share must not block suspend.
+    # timeout: the SMB logoff must not stall sleep if the network goes away
+    # meanwhile (atlantic-reload unloads the NIC in parallel).
+    timeout -s KILL 15 umount -a -l -t cifs || echo "cifs unmount failed or timed out" >&2
+    ;;
+esac
+exit 0
