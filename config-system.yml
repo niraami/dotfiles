@@ -37,32 +37,29 @@ dotfiles:
   f_modprobe-zfs.conf:
     src: etc/modprobe.d/zfs.conf
     dst: /etc/modprobe.d/zfs.conf
-  f_pacman-95-mkinitcpio-mirror.hook:
-    src: etc/pacman.d/hooks/95-mkinitcpio-mirror.hook
-    dst: /etc/pacman.d/hooks/95-mkinitcpio-mirror.hook
-  f_pacman-mkinitcpio-mirror:
-    src: etc/pacman.d/hooks.bin/mkinitcpio-mirror
-    dst: /etc/pacman.d/hooks.bin/mkinitcpio-mirror
-    chmod: '744'
   f_paccache-uninstalled.conf:
     src: etc/systemd/system/paccache.service.d/uninstalled.conf
     dst: /etc/systemd/system/paccache.service.d/uninstalled.conf
     actions:
       - a_daemon-reload
+  f_pacman-95-mkinitcpio-mirror.hook:
+    src: etc/pacman.d/hooks/95-mkinitcpio-mirror.hook
+    dst: /etc/pacman.d/hooks/95-mkinitcpio-mirror.hook
   f_pacman-contrib:
     src: etc/conf.d/pacman-contrib
     dst: /etc/conf.d/pacman-contrib
     actions:
       - a_enable-paccache-timer
+  f_pacman-mkinitcpio-mirror:
+    src: etc/pacman.d/hooks.bin/mkinitcpio-mirror
+    dst: /etc/pacman.d/hooks.bin/mkinitcpio-mirror
+    chmod: '744'
   f_pacman.conf:
     src: etc/pacman.conf
     dst: /etc/pacman.conf
   f_reflector.conf:
     src: etc/xdg/reflector/reflector.conf
     dst: /etc/xdg/reflector/reflector.conf
-  f_ssh-agent.sh:
-    src: etc/profile.d/ssh-agent.sh
-    dst: /etc/profile.d/ssh-agent.sh
   f_sanoid.conf:
     src: etc/sanoid/sanoid.conf
     dst: /etc/sanoid/sanoid.conf
@@ -70,6 +67,12 @@ dotfiles:
     src: usr/local/sbin/sanoid_sync.sh
     dst: /usr/local/sbin/sanoid_sync.sh
     chmod: '755'
+  f_ssh-agent.sh:
+    src: etc/profile.d/ssh-agent.sh
+    dst: /etc/profile.d/ssh-agent.sh
+  f_sshd_config:
+    src: etc/ssh/sshd_config
+    dst: /etc/ssh/sshd_config
   f_syncoid.service:
     src: etc/systemd/system/syncoid.service
     dst: /etc/systemd/system/syncoid.service
@@ -80,9 +83,6 @@ dotfiles:
     dst: /etc/systemd/system/syncoid.timer
     actions:
       - a_daemon-reload
-  f_sshd_config:
-    src: etc/ssh/sshd_config
-    dst: /etc/ssh/sshd_config
   f_sysctl-90-override.conf:
     src: etc/sysctl.d/90-override.conf
     dst: /etc/sysctl.d/90-override.conf

@@ -155,10 +155,6 @@ dotfiles:
     src: local/bin/aur-audit
     dst: ~/.local/bin/aur-audit
     chmod: '755'
-  f_backup-stale-check_mia:
-    src: local/bin/backup-stale-check
-    dst: ~/.local/bin/backup-stale-check
-    chmod: '755'
   f_backup-stale-check.service_mia:
     src: hosts/mia/systemd/backup-stale-check.service
     dst: ~/.config/systemd/user/backup-stale-check.service
@@ -167,9 +163,18 @@ dotfiles:
     dst: ~/.config/systemd/user/backup-stale-check.timer
     actions:
       - a_enable-backup-stale-check-timer
+  f_backup-stale-check_mia:
+    src: local/bin/backup-stale-check
+    dst: ~/.local/bin/backup-stale-check
+    chmod: '755'
   f_bashrc:
     src: bashrc
     dst: ~/.bashrc
+  f_cache-age.conf:
+    src: config/user-tmpfiles.d/cache-age.conf
+    dst: ~/.config/user-tmpfiles.d/cache-age.conf
+    actions:
+      - a_enable-tmpfiles-clean-timer
   f_code-flags.conf:
     src: config/code-flags.conf
     dst: ~/.config/code-flags.conf
@@ -182,14 +187,6 @@ dotfiles:
   f_dmrc:
     src: dmrc
     dst: ~/.dmrc
-  f_cache-age.conf:
-    src: config/user-tmpfiles.d/cache-age.conf
-    dst: ~/.config/user-tmpfiles.d/cache-age.conf
-    actions:
-      - a_enable-tmpfiles-clean-timer
-  f_yay-config.json:
-    src: config/yay/config.json
-    dst: ~/.config/yay/config.json
   f_electron-flags.conf:
     src: config/electron-flags.conf
     dst: ~/.config/electron-flags.conf
@@ -309,6 +306,9 @@ dotfiles:
   f_xsettingsd.conf:
     src: config/xsettingsd/xsettingsd.conf
     dst: ~/.config/xsettingsd/xsettingsd.conf
+  f_yay-config.json:
+    src: config/yay/config.json
+    dst: ~/.config/yay/config.json
   f_zsh_host_mia:
     src: hosts/mia/zsh/host.zsh
     dst: ~/.config/zsh/host.zsh
